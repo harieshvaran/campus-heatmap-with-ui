@@ -1,0 +1,26 @@
+{
+  "name": "campusheatmap",
+  "version": "1.0.0",
+  "description": "Standalone React demo for campus issue heatmap visualization",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "nodemon --watch src --exec vite"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "heatmap.js": "^2.0.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "simpleheat": "^0.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.2",
+    "nodemon": "^3.1.0",
+    "vite": "^7.3.1"
+  }
+}

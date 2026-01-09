@@ -1,0 +1,76 @@
+/* Global reset and base styles */
+body {
+  margin: 0;
+  background: #f9f9f9;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: #222;
+}
+
+/* Title styling */
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+/* Legend note */
+.legend {
+  font-size: 14px;
+  color: #444;
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* Fixed-size frame for image + heatmap */
+.frame {
+  position: relative;
+  width: 1000px;   /* match your image width */
+  height: 600px;   /* match your image height */
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  overflow: hidden;
+  background: #000;
+  margin: 0 auto;
+}
+
+/* Base image layer */
+.frame img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1000px;
+  height: 600px;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Heatmap overlay container */
+.heatmap-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1000px;
+  height: 600px;
+  pointer-events: none;
+}
+
+/* Block labels */
+.block-label {
+  position: absolute;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.heatmap-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1000px;
+  height: 600px;
+  pointer-events: none;
+}
