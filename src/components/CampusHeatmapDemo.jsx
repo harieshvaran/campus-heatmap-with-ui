@@ -14,13 +14,11 @@ function CampusHeatmapDemo() {
 
     const heat = simpleheat(canvasRef.current);
 
-    // Build dataset from reports
     const points = REPORTS.map((report) => {
       const anchor = BLOCK_ANCHORS.find((b) => b.name === report.block);
       return anchor ? [anchor.x, anchor.y, 1] : null;
     }).filter(Boolean);
 
-    // Aggregate values at same coordinates
     const aggregated = new Map();
     points.forEach(([x, y, v]) => {
       const key = `${x},${y}`;
@@ -33,50 +31,51 @@ function CampusHeatmapDemo() {
     });
 
     heat.data(data);
-    heat.radius(40, 25); // radius and blur
+    heat.radius(40, 25);
     heat.max(data.reduce((m, d) => Math.max(m, d[2]), 1));
     heat.draw();
   }, []);
 
   return (
-    <div>
-      <div className="title">Campus Issue Density (Demo)</div>
+    <div className="page-wrapper">
+      <h1 className="page-title">Campus Issue Density </h1>
 
-      <div className="frame">
-        {/* Base image */}
-        <img
-          src="/campus.png"   /* or /campus.jpg depending on your file */
-          alt="Campus satellite"
-          width={IMAGE_WIDTH}
-          height={IMAGE_HEIGHT}
-          draggable={false}
-        />
+      <div className="content-row">
+        <div className="heatmap-frame">
+          <img
+            src="/campus.png"
+            alt="Campus satellite"
+            width={IMAGE_WIDTH}
+            height={IMAGE_HEIGHT}
+            draggable={false}
+          />
 
-        {/* Heatmap overlay */}
-        <canvas
-          ref={canvasRef}
-          className="heatmap-overlay"
-          width={IMAGE_WIDTH}
-          height={IMAGE_HEIGHT}
-        />
+          <canvas
+            ref={canvasRef}
+            className="heatmap-overlay"
+            width={IMAGE_WIDTH}
+            height={IMAGE_HEIGHT}
+          />
 
-        {/* Block labels */}
-        {BLOCK_ANCHORS.map((b) => (
-          <div
-            key={b.name}
-            className="block-label"
-            style={{
-              left: b.x - 30,
-              top: b.y - 20,
-            }}
-          >
-            {b.name}
-          </div>
-        ))}
-      </div>
+          {BLOCK_ANCHORS.map((b) => (
+            <div
+              key={b.name}
+              className="block-label"
+              style={{
+                left: b.x - 30,
+                top: b.y - 20,
+              }}
+            >
+              {b.name}
+            </div>
+          ))}
+        </div>
 
-      <div className="legend">
-        Darker regions indicate higher concentration of reported issues.
+        <div className="legend-side">
+          <div className="legend-label max-label">Max Priority</div>
+          <div className="legend-bar"></div>
+          <div className="legend-label low-label">Low Priority</div>
+        </div>
       </div>
     </div>
   );
