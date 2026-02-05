@@ -9,6 +9,7 @@ const BLOCK_ANCHORS = [
   { name: 'Boys hostel', x: 150, y: 100 },
   { name: 'Girls hostel', x: 750, y: 150},
   { name: 'IT block', x: 510, y: 360 },
+
 ];
 
 export default BLOCK_ANCHORS;
